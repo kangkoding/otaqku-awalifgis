@@ -1,0 +1,84 @@
+// Prisma schema for Quiz & Report App
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String
+  createdAt DateTime  @default(now())
+
+  attempts  Attempt[]
+
+  @@map("users")
+}
+
+model Quiz {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  createdAt   DateTime   @default(now())
+
+  questions   Question[]
+  attempts    Attempt[]
+
+  @@map("quizzes")
+}
+
+model Question {
+  id            String   @id @default(cuid())
+  quizId        String
+  text          String
+  options       Json
+  correctAnswer String
+  points        Int      @default(10)
+  order         Int      @default(0)
+
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers       Answer[]
+
+  @@index([quizId])
+  @@map("questions")
+}
+
+model Attempt {
+  id         String   @id @default(cuid())
+  userId     String
+  quizId     String
+  score      Int
+  maxScore   Int
+  percentage Float
+  category   String
+  takenAt    DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz       Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers    Answer[]
+
+  @@index([userId])
+  @@index([quizId])
+  @@map("attempts")
+}
+
+model Answer {
+  id             String   @id @default(cuid())
+  attemptId      String
+  questionId     String
+  selectedAnswer String
+  isCorrect      Boolean
+  pointsEarned   Int      @default(0)
+
+  attempt        Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+  @@index([questionId])
+  @@map("answers")
+}
