@@ -78,7 +78,6 @@ describe("calculateScore", () => {
   });
 
   it("scores partially correct answers and accumulates points correctly", () => {
-    // 3 correct (q1, q2, q5 with 20pt) → 10 + 10 + 20 = 40 / 60 ≈ 66.67%
     const answers: AnswerInput[] = [
       { questionId: "q1", selectedAnswer: "A" },
       { questionId: "q2", selectedAnswer: "B" },
@@ -96,10 +95,7 @@ describe("calculateScore", () => {
   });
 
   it("treats unanswered questions as wrong with 0 points", () => {
-    const answers: AnswerInput[] = [
-      { questionId: "q1", selectedAnswer: "A" },
-      // q2..q5 omitted
-    ];
+    const answers: AnswerInput[] = [{ questionId: "q1", selectedAnswer: "A" }];
 
     const result = calculateScore(QUESTIONS, answers);
 
@@ -120,7 +116,6 @@ describe("calculateScore", () => {
   });
 
   it("places the boundary correctly: 40% stays Beginner", () => {
-    // 2 of 5 correct, equal points → 20/50 = 40%
     const equalQs: QuestionForScoring[] = [
       { id: "a", correctAnswer: "1", points: 10 },
       { id: "b", correctAnswer: "1", points: 10 },

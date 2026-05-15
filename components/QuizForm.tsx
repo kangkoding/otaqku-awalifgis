@@ -116,7 +116,7 @@ export default function QuizForm() {
           <span className="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full font-medium">
             {answeredCount}/{totalCount} dijawab
           </span>
-          <span>•</span>
+          <span>|</span>
           <span>{totalCount} soal</span>
         </div>
       </section>

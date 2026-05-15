@@ -10,7 +10,7 @@ export function buildInsights(
 
   if (wrongCount === 0) {
     insights.push(
-      `🎉 Sempurna! Kamu menjawab semua ${totalQuestions} soal dengan benar.`,
+      `Sempurna! Kamu menjawab semua ${totalQuestions} soal dengan benar.`,
     );
   } else if (correctCount === 0) {
     insights.push(

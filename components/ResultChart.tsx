@@ -67,7 +67,7 @@ export default function ResultChart({ data }: { data: ResultChartData[] }) {
           afterLabel: (ctx: { dataIndex: number; datasetIndex: number }) => {
             if (ctx.datasetIndex === 0) {
               const item = data[ctx.dataIndex];
-              return item.isCorrect ? "Benar ✓" : "Salah ✗";
+              return item.isCorrect ? "Benar" : "Salah";
             }
             return "";
           },

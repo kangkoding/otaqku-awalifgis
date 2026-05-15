@@ -3,9 +3,8 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Seeding database...");
+  console.log("Seeding database...");
 
-  // Clean up existing seed data so the seed is idempotent
   await prisma.answer.deleteMany();
   await prisma.attempt.deleteMany();
   await prisma.question.deleteMany();
@@ -13,80 +12,134 @@ async function main() {
 
   const quiz = await prisma.quiz.create({
     data: {
-      title: "General Knowledge & Tech Quiz",
+      title: "Brain & Self-Potential Quiz",
       description:
-        "Uji pemahaman dasar kamu seputar teknologi, web development, dan pengetahuan umum dalam 8 soal pilihan ganda.",
+        "Uji pemahaman kamu seputar kesehatan otak, potensi diri, dan pengembangan SDM.",
       questions: {
         create: [
           {
             order: 1,
-            text: "Apa kepanjangan dari HTML?",
+            text: "Bagian otak mana yang paling berperan dalam pengambilan keputusan rasional dan perencanaan jangka panjang?",
             options: [
-              "Hyper Trainer Marking Language",
-              "Hyper Text Markup Language",
-              "Hyper Text Marketing Language",
-              "Home Tool Markup Language",
+              "Amigdala",
+              "Korteks prefrontal",
+              "Batang otak",
+              "Cerebellum",
             ],
-            correctAnswer: "Hyper Text Markup Language",
+            correctAnswer: "Korteks prefrontal",
             points: 10,
           },
           {
             order: 2,
-            text: "Bahasa pemrograman apa yang dijalankan di browser?",
-            options: ["Java", "Python", "JavaScript", "C++"],
-            correctAnswer: "JavaScript",
+            text: "Manakah yang BUKAN merupakan tanda seseorang memiliki kecerdasan emosional (EQ) yang tinggi?",
+            options: [
+              "Mampu mengenali emosi diri sendiri",
+              "Berempati terhadap perasaan orang lain",
+              "Selalu mengikuti emosi tanpa kontrol",
+              "Mampu mengelola stres dengan baik",
+            ],
+            correctAnswer: "Selalu mengikuti emosi tanpa kontrol",
             points: 10,
           },
           {
             order: 3,
-            text: "Manakah yang BUKAN database relasional?",
-            options: ["PostgreSQL", "MySQL", "MongoDB", "SQLite"],
-            correctAnswer: "MongoDB",
+            text: "Self-awareness atau kesadaran diri paling tepat didefinisikan sebagai...",
+            options: [
+              "Kemampuan menghafal informasi dengan cepat",
+              "Kemampuan mengenali emosi, kelebihan, kekurangan, serta nilai diri sendiri",
+              "Kemampuan mengikuti tren sosial",
+              "Kemampuan menyelesaikan tugas tepat waktu",
+            ],
+            correctAnswer:
+              "Kemampuan mengenali emosi, kelebihan, kekurangan, serta nilai diri sendiri",
             points: 10,
           },
           {
             order: 4,
-            text: "Apa fungsi utama Docker?",
+            text: "Gaya kepemimpinan yang menekankan pemberian visi, inspirasi, dan pemberdayaan potensi tim disebut...",
             options: [
-              "Mengirim email",
-              "Containerization aplikasi",
-              "Editor kode",
-              "Sistem operasi",
+              "Otokratis",
+              "Laissez-faire",
+              "Transformasional",
+              "Transaksional",
             ],
-            correctAnswer: "Containerization aplikasi",
+            correctAnswer: "Transformasional",
             points: 10,
           },
           {
             order: 5,
-            text: "Framework apa yang dipakai untuk SSR di React?",
-            options: ["Express", "Next.js", "Laravel", "Django"],
-            correctAnswer: "Next.js",
+            text: "Cara paling efektif untuk meningkatkan ketahanan mental (resilience) di lingkungan kerja adalah...",
+            options: [
+              "Menghindari semua tekanan dan tantangan",
+              "Membangun kebiasaan reflektif, mindfulness, dan dukungan sosial",
+              "Bekerja tanpa istirahat agar terbiasa",
+              "Memendam perasaan agar terlihat profesional",
+            ],
+            correctAnswer:
+              "Membangun kebiasaan reflektif, mindfulness, dan dukungan sosial",
             points: 10,
           },
           {
             order: 6,
-            text: "Method HTTP apa yang biasa digunakan untuk membuat resource baru?",
-            options: ["GET", "PUT", "DELETE", "POST"],
-            correctAnswer: "POST",
+            text: "Manakah pernyataan yang paling tepat tentang perbedaan hard skill dan soft skill?",
+            options: [
+              "Hard skill bersifat teknis dan terukur, sedangkan soft skill bersifat interpersonal dan sulit diukur secara langsung",
+              "Hard skill hanya dimiliki manajer, soft skill hanya untuk staf",
+              "Soft skill lebih penting daripada hard skill di semua profesi",
+              "Hard skill dan soft skill adalah istilah yang sama",
+            ],
+            correctAnswer:
+              "Hard skill bersifat teknis dan terukur, sedangkan soft skill bersifat interpersonal dan sulit diukur secara langsung",
             points: 10,
           },
           {
             order: 7,
-            text: "Apa yang dihasilkan oleh perintah `git commit`?",
+            text: "Faktor di bawah ini yang TIDAK secara langsung memengaruhi performa kognitif seseorang adalah...",
             options: [
-              "Membuat snapshot perubahan",
-              "Menghapus file",
-              "Mengirim file ke server",
-              "Membuat branch baru",
+              "Kualitas tidur",
+              "Pola makan dan hidrasi",
+              "Warna pakaian yang dikenakan",
+              "Tingkat stres dan aktivitas fisik",
             ],
-            correctAnswer: "Membuat snapshot perubahan",
+            correctAnswer: "Warna pakaian yang dikenakan",
             points: 10,
           },
           {
             order: 8,
-            text: "Manakah ORM untuk Node.js dan TypeScript yang menyediakan type-safety?",
-            options: ["Sequelize", "TypeORM", "Prisma", "Semua benar"],
-            correctAnswer: "Semua benar",
+            text: "Konsep neuroplasticity (neuroplastisitas) merujuk pada...",
+            options: [
+              "Kemampuan otak berubah dan membentuk koneksi baru sepanjang hidup",
+              "Ukuran otak yang menyusut seiring usia",
+              "Jumlah neuron yang tetap sejak lahir",
+              "Kemampuan otak menyimpan data seperti hard disk",
+            ],
+            correctAnswer:
+              "Kemampuan otak berubah dan membentuk koneksi baru sepanjang hidup",
+            points: 10,
+          },
+          {
+            order: 9,
+            text: "Dalam pengembangan SDM, growth mindset paling tepat dicirikan oleh keyakinan bahwa...",
+            options: [
+              "Kemampuan adalah bakat tetap yang tidak bisa berubah",
+              "Kegagalan adalah tanda seseorang tidak berbakat",
+              "Kemampuan dapat dikembangkan melalui usaha, belajar, dan latihan",
+              "Hanya orang ber-IQ tinggi yang bisa berkembang",
+            ],
+            correctAnswer:
+              "Kemampuan dapat dikembangkan melalui usaha, belajar, dan latihan",
+            points: 10,
+          },
+          {
+            order: 10,
+            text: "Gaya kerja seseorang yang lebih produktif saat berpikir mendalam, fokus pada satu tugas, dan butuh waktu sendiri untuk recharge umumnya disebut...",
+            options: [
+              "Ekstrovert dominan",
+              "Introvert dengan deep work preference",
+              "Ambivert reaktif",
+              "Multitasker pasif",
+            ],
+            correctAnswer: "Introvert dengan deep work preference",
             points: 10,
           },
         ],
@@ -96,13 +149,13 @@ async function main() {
   });
 
   console.log(
-    `✅ Seeded quiz "${quiz.title}" with ${quiz.questions.length} questions`,
+    `Seeded quiz "${quiz.title}" with ${quiz.questions.length} questions`,
   );
 }
 
 main()
   .catch((e) => {
-    console.error("❌ Seed error:", e);
+    console.error("Seed error:", e);
     process.exit(1);
   })
   .finally(async () => {

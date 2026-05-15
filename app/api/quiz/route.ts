@@ -15,7 +15,6 @@ export async function GET() {
     return NextResponse.json({ error: "Belum ada quiz" }, { status: 404 });
   }
 
-  // Strip correctAnswer before sending to client
   const safeQuestions = quiz.questions.map((q) => ({
     id: q.id,
     text: q.text,

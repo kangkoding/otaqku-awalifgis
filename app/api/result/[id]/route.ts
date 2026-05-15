@@ -31,12 +31,10 @@ export async function GET(
     );
   }
 
-  // Ownership check — user can only see their own attempts.
   if (attempt.userId !== session.userId) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  // Sort answers by question order so they are easy to display.
   const answers = attempt.answers
     .slice()
     .sort((a, b) => a.question.order - b.question.order)

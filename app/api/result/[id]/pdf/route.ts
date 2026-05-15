@@ -54,7 +54,6 @@ export async function GET(
     correctCount,
   );
 
-  // 1) Build chart server-side
   const chartBase64 = await renderResultChartBase64(
     sortedAnswers.map((a, i) => ({
       label: `Soal ${i + 1}`,
@@ -64,7 +63,6 @@ export async function GET(
     })),
   );
 
-  // 2) Build HTML
   const html = buildPdfHtml({
     attemptId: attempt.id,
     userName: attempt.user.name,
@@ -89,7 +87,6 @@ export async function GET(
     })),
   });
 
-  // 3) Render PDF via Puppeteer
   const browser = await puppeteer.launch({
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
     headless: true,

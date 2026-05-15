@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import type { NextRequest, NextResponse } from "next/server";
 
 export const SESSION_COOKIE_NAME = "quiz_session";
-const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 
 export type SessionData = {
   userId: string;
@@ -32,9 +32,6 @@ function decode(value: string | undefined): SessionData | null {
   }
 }
 
-/**
- * Set the session cookie from a Server Component / Route Handler.
- */
 export async function setSession(data: SessionData): Promise<void> {
   const store = await cookies();
   store.set(SESSION_COOKIE_NAME, encode(data), {
@@ -46,32 +43,20 @@ export async function setSession(data: SessionData): Promise<void> {
   });
 }
 
-/**
- * Read the session from a Server Component / Route Handler.
- */
 export async function getSession(): Promise<SessionData | null> {
   const store = await cookies();
   return decode(store.get(SESSION_COOKIE_NAME)?.value);
 }
 
-/**
- * Remove the session cookie.
- */
 export async function clearSession(): Promise<void> {
   const store = await cookies();
   store.delete(SESSION_COOKIE_NAME);
 }
 
-/**
- * Read the session from a NextRequest (used by middleware).
- */
 export function getSessionFromRequest(req: NextRequest): SessionData | null {
   return decode(req.cookies.get(SESSION_COOKIE_NAME)?.value);
 }
 
-/**
- * Set the session cookie on a NextResponse (used by middleware/edge).
- */
 export function setSessionOnResponse(
   res: NextResponse,
   data: SessionData,

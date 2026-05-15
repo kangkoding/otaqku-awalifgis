@@ -1,7 +1,3 @@
-/**
- * Scoring & categorization helpers — kept pure to be easy to unit test.
- */
-
 export type AnswerInput = {
   questionId: string;
   selectedAnswer: string;
@@ -30,22 +26,12 @@ export type ScoreResult = {
 
 export type Category = "Beginner" | "Intermediate" | "Advanced";
 
-/**
- * Determine performance category based on percentage.
- *  - 0–40%   → Beginner
- *  - 41–70%  → Intermediate
- *  - 71–100% → Advanced
- */
 export function getCategory(percentage: number): Category {
   if (percentage <= 40) return "Beginner";
   if (percentage <= 70) return "Intermediate";
   return "Advanced";
 }
 
-/**
- * Calculate the total score for a set of answers against the actual questions.
- * Unanswered questions count as wrong with 0 points earned.
- */
 export function calculateScore(
   questions: QuestionForScoring[],
   answers: AnswerInput[],

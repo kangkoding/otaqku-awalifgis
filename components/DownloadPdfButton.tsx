@@ -43,7 +43,7 @@ export default function DownloadPdfButton({
         disabled={loading}
         className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors"
       >
-        {loading ? "Membuat PDF..." : "⬇ Download PDF"}
+        {loading ? "Membuat PDF..." : "Download PDF"}
       </button>
       {error && (
         <p className="text-xs text-rose-600 mt-1 max-w-xs text-right">

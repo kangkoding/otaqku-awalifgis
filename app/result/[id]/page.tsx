@@ -42,7 +42,6 @@ export default async function ResultPage({
 
   if (!attempt) notFound();
   if (attempt.userId !== session.userId) {
-    // Hide existence — show 404 instead of 403 to avoid leaking info.
     notFound();
   }
 
@@ -76,7 +75,7 @@ export default async function ResultPage({
               href="/history"
               className="text-sm text-indigo-600 hover:text-indigo-700 font-medium"
             >
-              ← Riwayat
+              Riwayat
             </Link>
           </div>
           <div className="flex items-center gap-3">
@@ -85,7 +84,6 @@ export default async function ResultPage({
           </div>
         </header>
 
-        {/* Summary card */}
         <section className="bg-white rounded-2xl shadow ring-1 ring-slate-200 p-8 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
             <div>
@@ -140,7 +138,6 @@ export default async function ResultPage({
           </div>
         </section>
 
-        {/* Chart */}
         <section className="bg-white rounded-2xl shadow ring-1 ring-slate-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-slate-900 mb-4">
             Performa per Soal
@@ -148,7 +145,6 @@ export default async function ResultPage({
           <ResultChart data={chartData} />
         </section>
 
-        {/* Insights */}
         <section className="bg-white rounded-2xl shadow ring-1 ring-slate-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-slate-900 mb-4">
             Insights
@@ -162,7 +158,6 @@ export default async function ResultPage({
           </ul>
         </section>
 
-        {/* Per-question breakdown */}
         <section className="bg-white rounded-2xl shadow ring-1 ring-slate-200 p-6">
           <h2 className="text-lg font-semibold text-slate-900 mb-4">
             Detail per Soal
@@ -184,11 +179,11 @@ export default async function ResultPage({
                     }`}
                     aria-label={a.isCorrect ? "Benar" : "Salah"}
                   >
-                    {a.isCorrect ? "✓" : "✗"}
+                    {a.isCorrect ? "B" : "S"}
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-slate-500 mb-1">
-                      Soal {i + 1} • {a.pointsEarned}/{a.question.points} poin
+                      Soal {i + 1} - {a.pointsEarned}/{a.question.points} poin
                     </p>
                     <p className="font-medium text-slate-900 mb-2">
                       {a.question.text}

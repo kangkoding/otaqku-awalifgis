@@ -33,10 +33,6 @@ export default async function HomePage() {
           </p>
           <LandingForm />
         </div>
-
-        <p className="mt-6 text-center text-xs text-slate-500">
-          Tidak butuh password. Cukup email untuk mengidentifikasi hasilmu.
-        </p>
       </div>
     </main>
   );

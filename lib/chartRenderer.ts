@@ -24,10 +24,6 @@ function getCanvas(): ChartJSNodeCanvas {
   return canvasInstance;
 }
 
-/**
- * Render the result chart server-side and return it as a base64 PNG string
- * (without the data URI prefix). Mirrors the visual style of <ResultChart/>.
- */
 export async function renderResultChartBase64(
   data: ServerChartData[],
 ): Promise<string> {

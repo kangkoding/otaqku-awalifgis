@@ -59,7 +59,7 @@ export default async function HistoryPage() {
               href="/quiz"
               className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-lg"
             >
-              Mulai sekarang →
+              Mulai sekarang
             </Link>
           </div>
         ) : (

@@ -1,12 +1,3 @@
-/**
- * Tests for POST /api/quiz/submit
- *
- * We mock the Prisma client and session helper so the route can run in Jest
- * without needing a real DB or Next.js request context.
- */
-
-// --- Mocks must be declared before the route is imported. ---
-
 const mockFindUnique = jest.fn();
 const mockCreate = jest.fn();
 const mockGetSession = jest.fn();
@@ -22,8 +13,6 @@ jest.mock("@/lib/session", () => ({
   getSession: () => mockGetSession(),
 }));
 
-// next/server depends on Web APIs. ts-jest in node env doesn't ship them,
-// so we import after mocks are in place.
 import { POST } from "@/app/api/quiz/submit/route";
 
 function makeRequest(body: unknown): Request {
@@ -133,9 +122,9 @@ describe("POST /api/quiz/submit", () => {
       makeRequest({
         quizId: "quiz1",
         answers: [
-          { questionId: "q1", selectedAnswer: "A" }, // correct
-          { questionId: "q2", selectedAnswer: "X" }, // wrong
-          { questionId: "q3", selectedAnswer: "C" }, // correct
+          { questionId: "q1", selectedAnswer: "A" },
+          { questionId: "q2", selectedAnswer: "X" },
+          { questionId: "q3", selectedAnswer: "C" },
         ],
       }),
     );
